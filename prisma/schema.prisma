@@ -13,3 +13,59 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+model User {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+  spendings Spending[]
+
+
+  @@map("users")
+}
+
+model Spending {
+  id String @id @default(uuid())
+  name String
+  value Float
+  deadline DateTime
+
+  type_id String
+  type Type @relation(fields:[type_id], references:[id])
+  user_id String
+  user User @relation(fields:[user_id], references:[id])
+  ppl_id String
+  person Person @relation(fields: [ppl_id], references:[id])
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+
+  @@map("spendings")
+
+}
+
+model Type {
+  id String @id @default(uuid())
+  name String
+  color String
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+
+  spendings Spending[]
+  @@map("types")
+}
+
+model Person{
+  id String @id @default(uuid())
+  name String
+  color String
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+
+  spendings Spending[]
+  @@map("people")
+}
