@@ -1,4 +1,4 @@
-export interface CreateUserRequest {
+export interface LoginUserRequest {
     email: string,
     password: string,
 }
