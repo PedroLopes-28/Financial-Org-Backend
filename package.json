@@ -1,8 +1,8 @@
 {
-  "name": "Fiancial-Org-Backend",
+  "name": "Backend-byron_investimentos",
   "version": "1.0.0",
   "main": "index.js",
-  "repository": "git@github.com:PHSL282828/Fiancial-Org-Backend.git",
+  "repository": "git@github.com:PHSL282828/Backend-byron_Investimentos.git",
   "author": "Pedro <pl2828280@gmail.com>",
   "license": "MIT",
   "scripts": {
@@ -24,6 +24,6 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "node-fetch": "^3.3.2",
-    "prisma": "^6.19.2"
+    "prisma": "^6.16.2"
   }
 }
