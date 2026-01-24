@@ -1,15 +1,80 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?npm
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+  spendings Spending[]
+  type Type[]
+  person Person[]
+
+
+  @@map("users")
+}
+
+model Spending {
+  id String @id @default(uuid())
+  name String
+  value Float
+  deadline DateTime
+
+  type_id String
+  type Type @relation(fields:[type_id], references:[id])
+  user_id String
+  user User @relation(fields:[user_id], references:[id])
+  ppl_id String
+  person Person @relation(fields: [ppl_id], references:[id])
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+
+  @@map("spendings")
+
+}
+
+model Type {
+  id String @id @default(uuid())
+  name String
+  color String
+
+  user_id String
+  user User @relation(fields:[user_id], references:[id])
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+
+  spendings Spending[]
+  @@map("types")
+}
+
+model Person{
+  id String @id @default(uuid())
+  name String
+  color String
+
+  user_id String
+  user User @relation(fields:[user_id], references:[id])
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @default(now())
+
+  spendings Spending[]
+  @@map("people")
 }
