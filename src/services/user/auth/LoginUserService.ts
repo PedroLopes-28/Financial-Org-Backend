@@ -13,7 +13,7 @@ class LoginUserService {
 
         const login= await prismaClient.user.findFirst({
             where:{
-                email:email
+                email:emailLow
             }
         })
 
