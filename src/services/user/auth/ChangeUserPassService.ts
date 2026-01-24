@@ -16,6 +16,10 @@ class ChangeUserPassService{
             }
         });
 
+        if(!user){
+            throw new Error("User not found")
+        }
+
         const passwordMatch= await compare( currentPass, user.password);
         if(!passwordMatch){
             throw new Error("Wrong Password");

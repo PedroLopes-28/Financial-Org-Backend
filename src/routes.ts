@@ -14,7 +14,7 @@ router.get('/test', (request:Request, response:Response)=>{
 //rotas do usuario
 router.post("/user", new CreateUserController().handle)
 router.post("/user/login", new LoginUserController().handle)
-router.put("/user/:id/changePass", isAuthenticated, new ChangeUserPassController().handle)
+router.put("/user/:id/password", isAuthenticated, new ChangeUserPassController().handle)
 
 
 export {router}
