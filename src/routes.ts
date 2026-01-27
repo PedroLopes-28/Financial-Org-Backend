@@ -3,6 +3,12 @@ import { CreateUserController } from "./controllers/user/CreateUserController";
 import { LoginUserController } from "./controllers/user/LoginUserController";
 import { isAuthenticated } from "./middleware/isAuthenticated";
 import { ChangeUserPassController } from "./controllers/user/ChangeUserPassController";
+import { CreateTypeController } from "./controllers/type/CreateTypeController";
+import { UpdateTypeController } from "./controllers/type/UpdateTypeController";
+import { RemoveTypeController } from "./controllers/type/RemoveTypeController";
+import { CreatePersonController } from "./controllers/person/CreatePersonController";
+import { UpdatePersonController } from "./controllers/person/UpdatePersonController";
+import { RemovePersonController } from "./controllers/person/RemovePersonController";
 
 
 const router = Router();
@@ -15,6 +21,16 @@ router.get('/test', (request:Request, response:Response)=>{
 router.post("/user", new CreateUserController().handle)
 router.post("/user/login", new LoginUserController().handle)
 router.put("/user/:id/password", isAuthenticated, new ChangeUserPassController().handle)
+
+//rotas de tipo
+router.post("/type",isAuthenticated, new CreateTypeController().handle)
+router.put("/type/:type_id/update", isAuthenticated, new UpdateTypeController().handle)
+router.delete("/type/:type_id/remove", isAuthenticated, new RemoveTypeController().handle)
+
+//rotas de pessoas
+router.post("/person", isAuthenticated, new CreatePersonController().handle)
+router.put("/person/:ppl_id/update", isAuthenticated, new UpdatePersonController().handle)
+router.delete("/person/:ppl_id/remove", isAuthenticated, new RemovePersonController().handle)
 
 
 export {router}

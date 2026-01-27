@@ -18,7 +18,7 @@ export function isAuthenticated(request:Request, response:Response, next:NextFun
         request.user_id=sub
         return next()
     }catch (error){
-        return response.send(401).end()
+        return response.status(401).end()
     }
 
 }
