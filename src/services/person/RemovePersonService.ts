@@ -10,7 +10,7 @@ class RemovePersonService{
             
         }
 
-        //precisamos testar se tem algum gasto desse tipo no banco
+        //precisamos testar se tem alguma pessoa desse tipo no banco
         //se tiver, nao podemos excluir
         let spending= await prismaClient.spending.findFirst({
             where:{
