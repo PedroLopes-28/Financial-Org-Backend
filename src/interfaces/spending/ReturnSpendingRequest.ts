@@ -3,8 +3,9 @@ export default interface ReturnSpendingRequest{
     limit:number,
     page:number,
     value?: string,
-    deadline?: string,
     type_id?:string,
     person_id?:string,
+    start_date?:string,
+    final_date?:string
 
 }
