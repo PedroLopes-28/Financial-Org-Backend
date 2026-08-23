@@ -9,6 +9,10 @@ import { RemoveTypeController } from "./controllers/type/RemoveTypeController";
 import { CreatePersonController } from "./controllers/person/CreatePersonController";
 import { UpdatePersonController } from "./controllers/person/UpdatePersonController";
 import { RemovePersonController } from "./controllers/person/RemovePersonController";
+import { CreateSpendingController } from "./controllers/spending/CreateSpendingService";
+import { UpdateSpendingController } from "./controllers/spending/UpdateSpendingController";
+import { RemoveSpendingController } from "./controllers/spending/RemoveSpendingController";
+import { ReturnSpendingController } from "./controllers/spending/ReturnSpendingController";
 
 
 const router = Router();
@@ -31,6 +35,12 @@ router.delete("/type/:type_id/remove", isAuthenticated, new RemoveTypeController
 router.post("/person", isAuthenticated, new CreatePersonController().handle)
 router.put("/person/:ppl_id/update", isAuthenticated, new UpdatePersonController().handle)
 router.delete("/person/:ppl_id/remove", isAuthenticated, new RemovePersonController().handle)
+
+//rotas de gastos
+router.post("/spending", isAuthenticated, new CreateSpendingController().handle)
+router.put("/spending/:spending_id/update", new UpdateSpendingController().handle)
+router.delete("/spending/:spending_id/remove", new RemoveSpendingController().handle)
+router.get("/spending/query", new ReturnSpendingController().handle)
 
 
 export {router}
